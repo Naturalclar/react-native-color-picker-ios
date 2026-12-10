@@ -10,8 +10,6 @@ To get started with the project, run `yarn bootstrap` in the root directory to i
 yarn bootstrap
 ```
 
-Bootstrap builds the library, packs the current checkout and links the unpacked artifact into the example. Run it again after changing the library to refresh the package. For iOS, run `cd example && pod install --project-directory=ios` after bootstrap and after changing native dependencies.
-
 While developing, you can run the [example app](/example/) to test your changes.
 
 To start the packager:
@@ -32,17 +30,17 @@ To run the example app on iOS:
 yarn example ios
 ```
 
-Make sure your code passes TypeScript and Biome. Run the following to verify:
+Make sure your code passes TypeScript and ESLint. Run the following to verify:
 
 ```sh
 yarn typescript
 yarn lint
 ```
 
-To apply lint fixes, run the following:
+To fix formatting errors, run the following:
 
 ```sh
-yarn lint:fix
+yarn lint --fix
 ```
 
 Remember to add tests for your change if possible. Run the unit tests by:
@@ -70,17 +68,19 @@ Our pre-commit hooks verify that your commit message matches this format when co
 
 ### Linting and tests
 
-We use [TypeScript](https://www.typescriptlang.org/) for type checking, [Biome](https://biomejs.dev/) for linting and formatting, and [Jest](https://jestjs.io/) for testing.
+[ESLint](https://eslint.org/), [Prettier](https://prettier.io/), [TypeScript](https://www.typescriptlang.org/)
 
-Pull requests run lint, TypeScript and Jest in the Build workflow.
+We use [TypeScript](https://www.typescriptlang.org/) for type checking, [ESLint](https://eslint.org/) with [Prettier](https://prettier.io/) for linting and formatting the code, and [Jest](https://jestjs.io/) for testing.
+
+Our pre-commit hooks verify that the linter and tests pass when committing.
 
 ### Scripts
 
 The `package.json` file contains various scripts for common tasks:
 
-- `yarn bootstrap`: install locked dependencies and refresh the example's local library package.
+- `yarn bootstrap`: setup project by installing all dependencies and pods.
 - `yarn typescript`: type-check files with TypeScript.
-- `yarn lint`: check source files with Biome.
+- `yarn lint`: lint files with ESLint.
 - `yarn test`: run unit tests with Jest.
 - `yarn example start`: start the Metro server for the example app.
 - `yarn example android`: run the example app on Android.

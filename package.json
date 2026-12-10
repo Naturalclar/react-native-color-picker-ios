@@ -22,13 +22,11 @@
   "scripts": {
     "test": "jest",
     "typescript": "tsc --noEmit",
-    "lint": "biome lint .",
+    "lint": "biome lint --write .",
     "format": "biome format --write .",
     "prepare": "bob build",
     "release": "release-it",
-    "example": "yarn --cwd example",
-    "bootstrap": "sh scripts/bootstrap.sh",
-    "lint:fix": "biome lint --write ."
+    "example": "yarn --cwd example"
   },
   "keywords": [
     "react-native",
@@ -45,7 +43,6 @@
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "@react-native-community/bob": "^0.17.1",
-    "@react-native/babel-preset": "0.76.3",
     "@release-it/conventional-changelog": "^9.0.3",
     "@types/jest": "^30.0.0",
     "@types/react": "^18.2.6",
@@ -63,7 +60,7 @@
   "jest": {
     "preset": "react-native",
     "modulePathIgnorePatterns": [
-      "<rootDir>/example/",
+      "<rootDir>/example/node_modules",
       "<rootDir>/lib/"
     ]
   },
