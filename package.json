@@ -26,7 +26,8 @@
     "format": "biome format --write .",
     "prepare": "bob build",
     "release": "release-it",
-    "example": "yarn --cwd example"
+    "example": "yarn --cwd example",
+    "bootstrap": "sh scripts/bootstrap.sh"
   },
   "keywords": [
     "react-native",

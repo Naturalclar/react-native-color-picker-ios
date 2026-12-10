@@ -66,10 +66,8 @@ jobs:
         with:
           path: ${{ steps.yarn-cache.outputs.dir }}
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-      - name: Install Dependencies
-        run: yarn
-      - name: Install Example
-        run: cd example && yarn
+      - name: Install dependencies and pack the library for the example
+        run: yarn bootstrap
       - name: Build android
         run: cd example && yarn build:android
       - name: Build Android Example App and Library
@@ -91,10 +89,8 @@ jobs:
         with:
           path: ${{ steps.yarn-cache.outputs.dir }}
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-      - name: Install Dependencies
-        run: yarn
-      - name: Install Example
-        run: cd example && yarn
+      - name: Install dependencies and pack the library for the example
+        run: yarn bootstrap
       - name: Build ios
         run: cd example && yarn build:ios
       - name: Pod install

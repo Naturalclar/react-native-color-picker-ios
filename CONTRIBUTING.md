@@ -10,6 +10,8 @@ To get started with the project, run `yarn bootstrap` in the root directory to i
 yarn bootstrap
 ```
 
+Bootstrap builds the library, packs the current checkout and links the unpacked artifact into the example. Run it again after changing the library to refresh the package. For iOS, run `cd example && pod install --project-directory=ios` after bootstrap and after changing native dependencies.
+
 While developing, you can run the [example app](/example/) to test your changes.
 
 To start the packager:
@@ -78,7 +80,7 @@ Our pre-commit hooks verify that the linter and tests pass when committing.
 
 The `package.json` file contains various scripts for common tasks:
 
-- `yarn bootstrap`: setup project by installing all dependencies and pods.
+- `yarn bootstrap`: install locked dependencies and refresh the example's local library package.
 - `yarn typescript`: type-check files with TypeScript.
 - `yarn lint`: lint files with ESLint.
 - `yarn test`: run unit tests with Jest.
