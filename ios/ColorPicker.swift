@@ -1,11 +1,15 @@
+private final class PickerCallback {
+    let send: RCTResponseSenderBlock
+
+    init(_ send: @escaping RCTResponseSenderBlock) {
+        self.send = send
+    }
+}
+
 @available(iOS 14.0, *)
 @objc(RNCColorPicker)
-class ColorPickerProxy: UIViewController, UIColorPickerViewControllerDelegate {
-        
-    var picker: UIColorPickerViewController!
-    var supportsAlpha:Bool = false
-    var initialColor:UIColor = UIColor(ciColor: .black)
-    var callback: RCTResponseSenderBlock!
+class ColorPickerProxy: UIViewController, UIColorPickerViewControllerDelegate, UIAdaptivePresentationControllerDelegate {
+    private let callbacks = NSMapTable<UIColorPickerViewController, PickerCallback>.weakToStrongObjects()
 
     @objc
     static func requiresMainQueueSetup() -> Bool {
@@ -13,45 +17,42 @@ class ColorPickerProxy: UIViewController, UIColorPickerViewControllerDelegate {
     }
 
     @objc
-    func showColorPicker(_ options:NSDictionary, callback:@escaping RCTResponseSenderBlock){
-        if (options["supportsAlpha"] as? NSNumber == 1) {
-            self.supportsAlpha = true
-        }
-        self.initialColor=RCTConvert.uiColor(options["initialColor"])
-        self.callback=callback
-                                                        
+    func showColorPicker(_ options: NSDictionary, callback: @escaping RCTResponseSenderBlock) {
         DispatchQueue.main.async {
-            self.launchColorPicker()
-        }
-    }
-    
-    func launchColorPicker() {
-        self.picker = UIColorPickerViewController()
-        self.picker.delegate = self
-                
-        self.picker.supportsAlpha=self.supportsAlpha
-        self.picker.selectedColor=self.initialColor
-        
-        if let root = RCTPresentedViewController() {
-            root.present(self.picker, animated: true, completion: nil)
-        }
-    }
-    
-    //  Called once you have finished picking the color.
-    func colorPickerViewControllerDidFinish(_ viewController: UIColorPickerViewController) {
-        let colorString = hexStringFromColor(color: viewController.selectedColor)
-        self.callback([colorString])
-    }
-    
-    func hexStringFromColor(color: UIColor) -> String {
-        let rgba = color.cgColor.components
-        let r: CGFloat = rgba?[0] ?? 0.0
-        let g: CGFloat = rgba?[1] ?? 0.0
-        let b: CGFloat = rgba?[2] ?? 0.0
-        let a: CGFloat = rgba?[3] ?? 0.0
+            guard let presenter = RCTPresentedViewController() else { return }
 
-        let hexString = String(format: "#%02lX%02lX%02lX%02lX", lroundf(Float(r * 255)), lroundf(Float(g * 255)), lroundf(Float(b * 255)), lroundf(Float(a * 255)))
-        return hexString
-     }
+            let picker = UIColorPickerViewController()
+            picker.delegate = self
+            picker.supportsAlpha = options["supportsAlpha"] as? Bool ?? false
+            picker.selectedColor = RCTConvert.uiColor(options["initialColor"]) ?? .black
+            self.callbacks.setObject(PickerCallback(callback), forKey: picker)
+            presenter.present(picker, animated: true)
+            picker.presentationController?.delegate = self
+        }
+    }
+
+    func colorPickerViewControllerDidFinish(_ picker: UIColorPickerViewController) {
+        finish(picker)
+    }
+
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        if let picker = presentationController.presentedViewController as? UIColorPickerViewController {
+            finish(picker)
+        }
+    }
+
+    private func finish(_ picker: UIColorPickerViewController) {
+        guard let callback = callbacks.object(forKey: picker) else { return }
+        callbacks.removeObject(forKey: picker)
+
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        picker.selectedColor.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        let components = [red, green, blue, alpha].map { component in
+            String(format: "%02X", Int((min(max(component, 0), 1) * 255).rounded()))
+        }
+        callback.send(["#" + components.joined()])
+    }
 }
-
