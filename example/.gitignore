@@ -8,6 +8,7 @@
 .vs/
 .xcode.env
 Pods/
+/ios/Podfile.lock
 build/
 dist/*
 !dist/.gitignore
