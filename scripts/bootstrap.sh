@@ -2,6 +2,7 @@
 set -eu
 
 cd "$(dirname "$0")/.."
+node scripts/check-react-native-versions.cjs
 yarn install --frozen-lockfile
 
 # The root install runs Bob via prepare. Pack the same files npm would publish.

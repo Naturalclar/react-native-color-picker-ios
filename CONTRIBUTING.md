@@ -81,6 +81,10 @@ When you're sending a pull request:
 - Follow the pull request template when opening a pull request.
 - For pull requests that change the API or implementation, discuss with maintainers first by opening an issue.
 
+## Updating React Native
+
+Update React Native, React, their Babel preset and React types in the root and example together. The example owns the React Native Test App dependency. Match the example's Metro and TypeScript configs to React Native, its renderer to React, and its platform CLI packages to the [compatible Community CLI release](https://github.com/react-native-community/cli#compatibility). Regenerate both Yarn lockfiles and use the iOS development workflow above to verify the new version. If Dependabot proposes updates for one manifest, combine the related changes before merging. Bootstrap checks that the versions agree.
+
 ## Releasing
 
 Use the Node version in `.tool-versions` and Yarn Classic 1.22.22. On macOS with Xcode and CocoaPods, run `yarn release:check` to verify the packed JavaScript, type declarations and native files, then compile the iOS example against the packed pod.
