@@ -4,33 +4,20 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-To get started with the project, run `yarn bootstrap` in the root directory to install the required dependencies for each package:
+From the repository root, use Node 22 and Yarn Classic 1.22.22 to install the locked dependencies and build the example against the current checkout. To run it on an iOS simulator with Xcode and CocoaPods installed:
 
 ```sh
 yarn bootstrap
+yarn example build:ios
+(cd example && pod install --project-directory=ios)
+yarn example ios --no-packager
 ```
 
-Bootstrap builds the library, packs the current checkout and links the unpacked artifact into the example. Run it again after changing the library to refresh the package. For iOS, run `cd example && pod install --project-directory=ios` after bootstrap and after changing native dependencies.
+Tap **Open Color Picker**, select a color and tap the close button. The swatch shows the selected color. After editing the library in `src/` or `ios/`, rerun these commands to refresh the packed copy, bundle and native app.
 
-While developing, you can run the [example app](/example/) to test your changes.
+For interactive JavaScript development, run `yarn example start` in a separate terminal, then `yarn example ios`. To inspect the iOS build in Xcode, open `example/ios/Example.xcworkspace`. Make source changes in the library checkout; the files under Development Pods point to the generated package.
 
-To start the packager:
-
-```sh
-yarn example start
-```
-
-To run the example app on Android:
-
-```sh
-yarn example android
-```
-
-To run the example app on iOS:
-
-```sh
-yarn example ios
-```
+The Android example can be built with `yarn example build:android` and launched with `yarn example android`. The color picker is available on iOS.
 
 Make sure your code passes TypeScript and Biome. Run the following to verify:
 
@@ -50,10 +37,6 @@ Remember to add tests for your change if possible. Run the unit tests by:
 ```sh
 yarn test
 ```
-
-To edit the Objective-C files, open `example/ios/ColorPickerIosExample.xcworkspace` in XCode and find the source files at `Pods > Development Pods > react-native-color-picker-ios`.
-
-To edit the Kotlin files, open `example/android` in Android studio and find the source files at `reactnativecolorpickerios` under `Android`.
 
 ### Commit message convention
 
