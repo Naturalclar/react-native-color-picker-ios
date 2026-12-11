@@ -4,7 +4,7 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-From the repository root, use Node 22 and Yarn Classic 1.22.22 to install the locked dependencies and build the example against the current checkout. To run it on an iOS simulator with Xcode and CocoaPods installed:
+From the repository root, use the Node 22 version in `.tool-versions` and Yarn Classic 1.22.22 to install the locked dependencies and build the example against the current checkout. To run it on an iOS simulator with Xcode and CocoaPods installed:
 
 ```sh
 yarn bootstrap
@@ -83,23 +83,28 @@ When you're sending a pull request:
 
 ## Releasing
 
-From a clean checkout of `master`, run the release check on macOS with Node 22, Yarn Classic 1.22.22, Xcode and CocoaPods.
+Use the Node version in `.tool-versions` and Yarn Classic 1.22.22. On macOS with Xcode and CocoaPods, run `yarn release:check` to verify the packed JavaScript, type declarations and native files, then compile the iOS example against the packed pod.
 
-```sh
-yarn release:check
-```
+### Enable Trusted Publishing
 
-The check builds the npm tarball and verifies its JavaScript entry points, types, Podspec and iOS sources. It bundles the example and compiles its iOS app with the same package through CocoaPods. It runs locally without publishing.
+In the npm settings for `react-native-color-picker-ios`, register a GitHub Actions trusted publisher with owner `Naturalclar`, repository `react-native-color-picker-ios` and workflow filename `release.yml`. Set the GitHub Actions repository variable `NPM_TRUSTED_PUBLISHING` to `true` after the npm registration is in place. GitHub Actions obtains short-lived npm credentials through OIDC. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)
 
-After the check passes, run `yarn release` with npm publish access and choose the intended version. release-it updates the version and changelog, publishes to npm and pushes the release commit and its `v<version>` tag. Create the GitHub Release from that tag once npm and Git both show the intended version. Set `release_version` to the version you released.
+### Preview or publish a release
+
+The Release workflow publishes after a successful push Build for the current `master` commit when conventional commits warrant a version bump. release-it publishes to npm and creates the git tag and GitHub Release.
+
+To preview a release in GitHub Actions, run **Release** from `master` with **Publish this release to npm** unchecked. Choose **patch**, **minor** or **major** to preview an explicit bump. To publish an explicit bump, check the publish option once Trusted Publishing is enabled and the current `master` commit has a successful push Build.
+
+After publication, set `release_version` to the published version and check all three destinations.
 
 ```sh
 release_version="0.1.4"
 npm view "react-native-color-picker-ios@$release_version" version &&
   git ls-remote --exit-code --tags origin "refs/tags/v$release_version" &&
-  gh release create "v$release_version" --verify-tag --generate-notes &&
   gh release view "v$release_version"
 ```
+
+If a release run fails partway through, check the npm version and git tag before retrying. A version that already exists on npm cannot be published again.
 
 ## Code of Conduct
 
