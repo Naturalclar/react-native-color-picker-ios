@@ -1,0 +1,134 @@
+name: Release
+
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: Version bump
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+      publish:
+        description: Publish this release to npm
+        type: boolean
+        default: false
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release to npm
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
+       (!inputs.publish || vars.NPM_TRUSTED_PUBLISHING == 'true')) ||
+      (github.event_name == 'workflow_run' && vars.NPM_TRUSTED_PUBLISHING == 'true' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       !startsWith(github.event.workflow_run.head_commit.message, 'chore: release'))
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Select the verified commit and release mode
+        id: guard
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BUILD_SHA: ${{ github.event.workflow_run.head_sha }}
+          DISPATCH_SHA: ${{ github.sha }}
+          INCREMENT: ${{ inputs.increment || 'auto' }}
+          PUBLISH: ${{ inputs.publish || false }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+
+          if [ "$EVENT_NAME" = workflow_run ]; then
+            if [ "$head" != "$BUILD_SHA" ]; then
+              echo "master has advanced. Its Build run will evaluate the next release."
+              exit 0
+            fi
+            mode=publish
+          else
+            if [ "$head" != "$DISPATCH_SHA" ]; then
+              echo "::error::master moved after dispatch. Run Release again from master."
+              exit 1
+            fi
+            mode=preview
+            if [ "$PUBLISH" = true ]; then
+              # Manual publication also requires a successful push Build for this SHA.
+              run_count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=master&event=push&status=success&head_sha=$head" --jq '.total_count')
+              if [ "$run_count" -eq 0 ]; then
+                echo "::error::The current master commit has no successful push Build."
+                exit 1
+              fi
+              mode=publish
+            fi
+          fi
+
+          if [ "$INCREMENT" = auto ]; then
+            if sh scripts/has-release-commits.sh; then
+              echo "Conventional commits qualify for a release."
+            else
+              case $? in
+                1) echo "No releasable commits since the last tag."; exit 0 ;;
+                *) exit 1 ;;
+              esac
+            fi
+          fi
+
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v6
+        if: steps.guard.outputs.mode != ''
+        with:
+          node-version-file: .tool-versions
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Install release dependencies
+        if: steps.guard.outputs.mode != ''
+        run: |
+          npm install --global npm@^11.5.1
+          npm --version
+          corepack yarn install --frozen-lockfile --non-interactive
+
+      - name: Run release-it
+        if: steps.guard.outputs.mode != ''
+        env:
+          MODE: ${{ steps.guard.outputs.mode }}
+          INCREMENT: ${{ inputs.increment || 'auto' }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          args=(--ci)
+          if [ "$INCREMENT" != auto ]; then
+            args=("$INCREMENT" "${args[@]}")
+          fi
+          if [ "$MODE" = preview ]; then
+            args+=(--dry-run --no-npm.publish --no-github.release --no-git.push --no-git.requireUpstream)
+          else
+            remote_head=$(git ls-remote origin refs/heads/master | cut -f1)
+            if [ "$remote_head" != "$(git rev-parse HEAD)" ]; then
+              echo "master advanced before release-it started."
+              exit 0
+            fi
+            git branch --set-upstream-to=origin/master
+          fi
+          corepack yarn release "${args[@]}"
