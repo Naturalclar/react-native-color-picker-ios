@@ -71,6 +71,9 @@
       "<rootDir>/lib/"
     ]
   },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org"
+  },
   "release-it": {
     "git": {
       "commitMessage": "chore: release ${version}",
