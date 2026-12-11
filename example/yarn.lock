@@ -1036,6 +1036,11 @@
   resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-7.29.17.tgz#d29deab6ea554c2638814a861d4ecdb7bbe08acf"
   integrity sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==
 
+"@babel/runtime@^8.1.5":
+  version "8.1.5"
+  resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-8.1.5.tgz#f982d9d1c0105e7ecace0dedba07b8d7d039d943"
+  integrity sha512-XR0q8unX25uRjgbf0N34x/Tn8KCOkRnipHql9RNQZZ9pAgkmrps/C/sdnKPeNj9jIXQjE/cwQOBXRXB8b/LtRA==
+
 "@babel/template@^7.25.0", "@babel/template@^7.29.17", "@babel/template@^7.3.3":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/template/-/template-7.29.17.tgz#1c6637fff5dadaa4fab9580880b34580f4908f96"
@@ -4444,7 +4449,6 @@ react-is@^17.0.1:
 
 "react-native-color-picker-ios@link:./.local-package":
   version "0.0.0"
-  uid ""
 
 react-native-test-app@^4.0.4:
   version "4.4.12"
