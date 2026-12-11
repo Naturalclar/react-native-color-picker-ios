@@ -49,14 +49,13 @@
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "@react-native-community/bob": "^0.17.1",
-    "@react-native/babel-preset": "0.77.3",
+    "@react-native/babel-preset": "0.76.3",
     "@release-it/conventional-changelog": "^12.0.2",
     "@types/jest": "^30.0.0",
     "@types/react": "^18.2.6",
     "jest": "^30.2.0",
     "react": "18.3.1",
-    "react-native": "0.77.3",
-    "react-native-test-app": "5.0.8",
+    "react-native": "0.76.3",
     "release-it": "^21.1.2",
     "typescript": "5.9.3"
   },

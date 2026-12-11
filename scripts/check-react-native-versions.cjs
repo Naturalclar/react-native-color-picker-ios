@@ -11,7 +11,6 @@ for (const name of [
 	"react-native",
 	"@react-native/babel-preset",
 	"@types/react",
-	"react-native-test-app",
 ]) {
 	assert(
 		library[name] && library[name] === example[name],

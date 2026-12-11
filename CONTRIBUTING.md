@@ -83,7 +83,7 @@ When you're sending a pull request:
 
 ## Updating React Native
 
-Update React Native, React, their Babel preset and React types, and React Native Test App in the root and example together. Match the example's Metro and TypeScript configs to React Native, its renderer to React, and its platform CLI packages to the [compatible Community CLI release](https://github.com/react-native-community/cli#compatibility). Regenerate both Yarn lockfiles and use the iOS development workflow above to verify the new version. If Dependabot proposes updates for one manifest, combine the related changes before merging. Bootstrap checks that the versions agree.
+Update React Native, React, their Babel preset and React types in the root and example together. The example owns the React Native Test App dependency. Match the example's Metro and TypeScript configs to React Native, its renderer to React, and its platform CLI packages to the [compatible Community CLI release](https://github.com/react-native-community/cli#compatibility). Regenerate both Yarn lockfiles and use the iOS development workflow above to verify the new version. If Dependabot proposes updates for one manifest, combine the related changes before merging. Bootstrap checks that the versions agree.
 
 ## Releasing
 
