@@ -81,6 +81,26 @@ When you're sending a pull request:
 - Follow the pull request template when opening a pull request.
 - For pull requests that change the API or implementation, discuss with maintainers first by opening an issue.
 
+## Releasing
+
+From a clean checkout of `master`, run the release check on macOS with Node 22, Yarn Classic 1.22.22, Xcode and CocoaPods.
+
+```sh
+yarn release:check
+```
+
+The check builds the npm tarball and verifies its JavaScript entry points, types, Podspec and iOS sources. It bundles the example and compiles its iOS app with the same package through CocoaPods. It runs locally without publishing.
+
+After the check passes, run `yarn release` with npm publish access and choose the intended version. release-it updates the version and changelog, publishes to npm and pushes the release commit and its `v<version>` tag. Create the GitHub Release from that tag once npm and Git both show the intended version. Set `release_version` to the version you released.
+
+```sh
+release_version="0.1.4"
+npm view "react-native-color-picker-ios@$release_version" version &&
+  git ls-remote --exit-code --tags origin "refs/tags/v$release_version" &&
+  gh release create "v$release_version" --verify-tag --generate-notes &&
+  gh release view "v$release_version"
+```
+
 ## Code of Conduct
 
 ### Our Pledge

@@ -26,6 +26,7 @@
     "format": "biome format --write .",
     "prepare": "bob build",
     "release": "release-it",
+    "release:check": "sh scripts/check-release.sh",
     "example": "yarn --cwd example",
     "bootstrap": "sh scripts/bootstrap.sh",
     "lint:fix": "biome lint --write ."
