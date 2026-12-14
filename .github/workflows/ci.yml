@@ -87,6 +87,8 @@ jobs:
             example/yarn.lock
       - name: Install dependencies and pack the library for the example
         run: yarn bootstrap
+      - name: Test the example
+        run: cd example && yarn test --ci --runInBand
       - name: Build ios
         run: cd example && yarn build:ios
       - name: Pod install
