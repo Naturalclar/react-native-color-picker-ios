@@ -50,6 +50,7 @@
     "@biomejs/biome": "1.9.4",
     "@react-native-community/bob": "^0.17.1",
     "@react-native/babel-preset": "0.88.2",
+    "@react-native/jest-preset": "0.88.2",
     "@release-it/conventional-changelog": "^12.0.2",
     "@types/jest": "^30.0.0",
     "@types/react": "^19.3.3",
@@ -64,7 +65,7 @@
     "react-native": "*"
   },
   "jest": {
-    "preset": "react-native",
+    "preset": "@react-native/jest-preset",
     "modulePathIgnorePatterns": [
       "<rootDir>/example/",
       "<rootDir>/lib/"

@@ -4,7 +4,7 @@ buildscript {
 
   repositories {
     google()
-    jcenter()
+    mavenCentral()
   }
 
   dependencies {
@@ -15,7 +15,9 @@ buildscript {
 }
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
+if (project.extensions.findByName('kotlin') == null) {
+  apply plugin: 'kotlin-android'
+}
 
 def getExtOrDefault(name) {
   return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties['ColorPickerIos_' + name]
@@ -26,6 +28,11 @@ def getExtOrIntegerDefault(name) {
 }
 
 android {
+  if (project.android.hasProperty('namespace')) {
+    namespace 'com.reactnativecolorpickerios'
+    sourceSets.main.manifest.srcFile 'src/main/AndroidManifestWithNamespace.xml'
+  }
+
   compileSdkVersion getExtOrIntegerDefault('compileSdkVersion')
   buildToolsVersion getExtOrDefault('buildToolsVersion')
   defaultConfig {
@@ -52,7 +59,6 @@ android {
 
 repositories {
   mavenCentral()
-  jcenter()
   google()
 
   def found = false
