@@ -17,7 +17,7 @@
     "react-native-color-picker-ios": "link:./.local-package"
   },
   "devDependencies": {
-    "@babel/core": "^7.25.2",
+    "@babel/core": "^7.29.19",
     "@babel/preset-env": "^7.25.3",
     "@babel/runtime": "^8.1.7",
     "@react-native-community/cli": "21.1.2",
