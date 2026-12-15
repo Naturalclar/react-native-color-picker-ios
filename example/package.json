@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "react": "19.3.1",
-    "react-native": "0.88.2",
+    "react-native": "0.89.0",
     "react-native-color-picker-ios": "link:./.local-package"
   },
   "devDependencies": {
@@ -23,10 +23,10 @@
     "@react-native-community/cli": "21.1.2",
     "@react-native-community/cli-platform-android": "21.1.2",
     "@react-native-community/cli-platform-ios": "21.1.2",
-    "@react-native/babel-preset": "0.88.2",
-    "@react-native/jest-preset": "0.88.2",
-    "@react-native/metro-config": "0.88.2",
-    "@react-native/typescript-config": "0.88.2",
+    "@react-native/babel-preset": "0.89.0",
+    "@react-native/jest-preset": "0.89.0",
+    "@react-native/metro-config": "0.89.0",
+    "@react-native/typescript-config": "0.89.0",
     "@rnx-kit/metro-config": "^2.0.0",
     "@types/react": "^19.3.3",
     "@types/react-test-renderer": "^19.3.1",
