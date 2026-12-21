@@ -20,6 +20,7 @@ for (const name of [
 
 for (const name of [
 	"@react-native/babel-preset",
+	"@react-native/community-cli-plugin",
 	"@react-native/metro-config",
 	"@react-native/typescript-config",
 ]) {
