@@ -2954,11 +2954,7 @@ ci-info@^3.2.0:
   version "3.9.0"
   resolved "https://registry.yarnpkg.com/ci-info/-/ci-info-3.9.0.tgz#4279a62028a7b1f262f3473fc9605f5e218c59b4"
 
-ci-info@^4.2.0:
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/ci-info/-/ci-info-4.3.0.tgz#c39b1013f8fdbd28cd78e62318357d02da160cd7"
-
-ci-info@^4.5.0:
+ci-info@^4.2.0, ci-info@^4.5.0:
   version "4.5.0"
   resolved "https://registry.yarnpkg.com/ci-info/-/ci-info-4.5.0.tgz#1137cc57dff66ddebae6e697f96938182f19247f"
   integrity sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==
@@ -5627,9 +5623,9 @@ regjsparser@^0.12.0:
     jsesc "~3.0.2"
 
 release-it@^21.1.2:
-  version "21.2.0"
-  resolved "https://registry.yarnpkg.com/release-it/-/release-it-21.2.0.tgz#d86433b0b3d5e873ae91deb8d34ae3065cb0b70b"
-  integrity sha512-3VQ4bfHm89eG1dFtlfITE065w2VXysJ7dtMaYvrghV91nG+blpDHWSLx+lcAbY0eQ1pVwy9hRtbShNWhbTv4ow==
+  version "21.3.0"
+  resolved "https://registry.yarnpkg.com/release-it/-/release-it-21.3.0.tgz#f7ada78e5e925f29bbaeb1a5644776593664f479"
+  integrity sha512-VxZgLND3X79Hdwpf7IOayKJJO7QYEAcxdFoi3cLeG5x3gLSf6V/wh8XGmg3TQp0eBsBI94uwNmp46svSHFl52g==
   dependencies:
     "@inquirer/prompts" "8.8.2"
     "@octokit/rest" "22.0.1"
