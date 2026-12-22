@@ -35,7 +35,7 @@
     "jest": "^30.5.2",
     "react-native-test-app": "^5.4.17",
     "react-test-renderer": "19.3.1",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "jest": {
     "preset": "@react-native/jest-preset"
