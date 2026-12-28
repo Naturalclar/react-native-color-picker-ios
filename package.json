@@ -47,7 +47,7 @@
   },
   "homepage": "https://github.com/Naturalclar/react-native-color-picker-ios#readme",
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@react-native-community/bob": "^0.17.1",
     "@react-native/babel-preset": "0.89.1",
     "@react-native/jest-preset": "0.89.1",
